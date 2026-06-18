@@ -1,0 +1,141 @@
+.dashboard-page {
+  padding: 40px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.header-main h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.03em;
+}
+
+.header-main p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+}
+
+.pill-button {
+  border-radius: var(--radius-pill) !important;
+  padding: 0 24px !important;
+  height: 48px !important;
+  font-weight: 600 !important;
+  background: var(--primary) !important;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  border-radius: var(--radius-lg) !important;
+  border: none !important;
+  box-shadow: var(--shadow-avallon) !important;
+  padding: 8px;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.stat-header .label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.trend {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.trend.up { color: #10b981; }
+.trend.down { color: #ef4444; }
+
+.icon-blue { color: var(--primary); }
+.icon-amber { color: #f59e0b; }
+.icon-green { color: #10b981; }
+
+.table-card {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-avallon) !important;
+  overflow: hidden;
+}
+
+mat-card-header {
+  padding: 24px 24px 0 !important;
+  margin-bottom: 16px;
+}
+
+mat-card-title {
+  font-size: 1.125rem !important;
+  font-weight: 700 !important;
+}
+
+.full-width-table {
+  width: 100%;
+}
+
+th.mat-mdc-header-cell {
+  background: var(--bg-app);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 16px !important;
+}
+
+td.mat-mdc-cell {
+  padding: 16px !important;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--bg-app) !important;
+}
+
+.id-cell {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status-badge.pending { background: #fff7ed; color: #c2410c; }
+.status-badge.approved { background: #f0fdf4; color: #15803d; }
+.status-badge.flagged { background: #fef2f2; color: #b91c1c; }
+
+.clickable-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clickable-row:hover {
+  background-color: var(--primary-light) !important;
+}

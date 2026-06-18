@@ -1,0 +1,50 @@
+<div class="sidebar-container" [class.collapsed]="isCollapsed()">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">A</div>
+      <span class="logo-text" *ngIf="!isCollapsed()">Avallon</span>
+    </div>
+    <button class="collapse-toggle-btn btn-hover" (click)="toggleCollapse()"
+      [attr.aria-label]="isCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'">
+      <mat-icon>{{ isCollapsed() ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+    </button>
+  </div>
+
+  <div class="sidebar-menu">
+    <mat-nav-list>
+      <div *ngFor="let item of navItems" class="nav-item-group">
+        <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link"
+          [title]="isCollapsed() ? item.label : ''">
+          <mat-icon matListItemIcon>{{item.icon}}</mat-icon>
+          <div matListItemTitle *ngIf="!isCollapsed()">{{item.label}}</div>
+        </a>
+
+        <!-- Active Claim Sub-card underneath Claims item -->
+        <div class="active-claim-subcard"
+          *ngIf="item.label === 'Claims' && claimService.activeClaim() && !isCollapsed()"
+          [routerLink]="['/claims', claimService.activeClaimId()]" routerLinkActive="active-subcard">
+          <div class="claimcard-name">{{ claimService.activeClaim()?.policyholder }}</div>
+          <div class="claimcard-id">Claim ID: {{ claimService.activeClaim()?.id }}</div>
+        </div>
+      </div>
+    </mat-nav-list>
+  </div>
+
+  <div class="sidebar-footer">
+    <mat-nav-list>
+      <a mat-list-item (click)="item.action ? item.action() : null" *ngFor="let item of bottomItems"
+        [routerLink]="item.route || null" routerLinkActive="active-link" [title]="isCollapsed() ? item.label : ''">
+        <mat-icon matListItemIcon>{{item.icon}}</mat-icon>
+        <div matListItemTitle *ngIf="!isCollapsed()">{{item.label}}</div>
+      </a>
+    </mat-nav-list>
+
+    <div class="user-info">
+      <div class="user-avatar" [title]="isCollapsed() ? 'Ravi Patel (Administrator)' : ''">RP</div>
+      <div class="user-details" *ngIf="!isCollapsed()">
+        <div class="user-name">Ravi Patel</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>

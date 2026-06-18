@@ -1,0 +1,108 @@
+<div class="dashboard-page animate-fade-in">
+  <header class="dashboard-header">
+    <div class="header-main">
+      <h1>Claims Workspace</h1>
+      <p>Analyze and manage active policyholder claims.</p>
+    </div>
+    
+    <div class="header-actions">
+      <button mat-flat-button color="primary" class="pill-button">
+        <mat-icon>add</mat-icon> Create New Claim
+      </button>
+    </div>
+  </header>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <mat-card class="stat-card hover-lift">
+      <mat-card-content>
+        <div class="stat-header">
+          <span class="label">Total Claims</span>
+          <mat-icon class="icon-blue">assignment</mat-icon>
+        </div>
+        <div class="value">1,284</div>
+        <div class="trend up">+12% from last month</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card hover-lift">
+      <mat-card-content>
+        <div class="stat-header">
+          <span class="label">Pending Case</span>
+          <mat-icon class="icon-amber">hourglass_empty</mat-icon>
+        </div>
+        <div class="value">42</div>
+        <div class="trend down">-5% from last week</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card hover-lift">
+      <mat-card-content>
+        <div class="stat-header">
+          <span class="label">Avg. Settlement</span>
+          <mat-icon class="icon-green">payments</mat-icon>
+        </div>
+        <div class="value">$12.4k</div>
+        <div class="trend up">+2% improvement</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Data Table -->
+  <mat-card class="table-card">
+    <mat-card-header>
+      <mat-card-title>Recent Activities</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="dataSource" class="full-width-table">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef> ID </th>
+          <td mat-cell *matCellDef="let element" class="id-cell"> {{element.id}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="policyholder">
+          <th mat-header-cell *matHeaderCellDef> Policyholder </th>
+          <td mat-cell *matCellDef="let element"> {{element.policyholder}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef> Type </th>
+          <td mat-cell *matCellDef="let element"> {{element.type}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="amount">
+          <th mat-header-cell *matHeaderCellDef> Amount </th>
+          <td mat-cell *matCellDef="let element"> {{element.amount}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef> Status </th>
+          <td mat-cell *matCellDef="let element"> 
+            <span class="status-badge" [ngClass]="element.status.toLowerCase()">
+              {{element.status}}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef> Date </th>
+          <td mat-cell *matCellDef="let element"> {{element.date}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef> Actions </th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-icon-button color="primary">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" 
+            (click)="viewClaim(row)" 
+            class="clickable-row"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>

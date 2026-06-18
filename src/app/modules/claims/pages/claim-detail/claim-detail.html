@@ -1,0 +1,331 @@
+<div class="claim-detail-page animate-fade-in">
+  <!-- Tab Navigation Bar -->
+  <div class="tab-bar">
+    <button *ngFor="let tab of tabs; let i = index" class="tab-item" [class.active]="activeTab() === tab.key"
+      [class.completed]="isTabCompleted(tab.key)" (click)="selectTab(tab.key)">
+      <span class="tab-status-icon">
+        <mat-icon *ngIf="isTabCompleted(tab.key)" class="check-icon">☑</mat-icon>
+      </span>
+      <span class="tab-label">{{ tab.label }}</span>
+    </button>
+  </div>
+
+  <!-- Main Content Area: Two Column Layout -->
+  <div class="detail-content">
+    <!-- Left Column: Tab Content -->
+    <div class="left-panel">
+
+      <!-- ===== INTAKE TAB ===== -->
+      <div *ngIf="activeTab() === 'intake'" class="tab-content animate-fade-in">
+        <!-- Intake Transcript Card -->
+        <div class="content-card">
+          <div class="card-title-row">
+            <h3>Intake Transcript</h3>
+            <button class="icon-btn" title="Play audio">
+              <mat-icon>volume_up</mat-icon>
+            </button>
+          </div>
+          <div class="transcript-date">4/1/2025, 2:30 PM</div>
+          <div class="transcript-text" [class.expanded]="intakeTranscriptExpanded()">
+            {{ intakeTranscript }}
+          </div>
+          <button class="show-more-btn" (click)="toggleTranscript()">
+            {{ intakeTranscriptExpanded() ? 'Show less' : 'Show more' }}
+          </button>
+        </div>
+
+        <!-- Claim Info Card -->
+        <div class="content-card">
+          <h3 class="sparkle-title"><mat-icon class="sparkle-icon">auto_awesome</mat-icon> Claim Info</h3>
+
+          <div class="info-section">
+            <h4>Claimant</h4>
+            <p>Spencer Lewis</p>
+          </div>
+
+          <div class="info-section">
+            <h4>Contact</h4>
+            <p>Email: spencerlewis183&#64;gmail.com</p>
+            <p>Phone: +16467715728</p>
+          </div>
+
+          <div class="info-section">
+            <h4>Vehicle</h4>
+            <p>Model: 2023 BMW 2 Series</p>
+            <p>VIN: 11111CKC8HR123456</p>
+            <p>Plate: GHKJL3</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== COVERAGES TAB ===== -->
+      <div *ngIf="activeTab() === 'coverages'" class="tab-content animate-fade-in">
+        <div class="content-card">
+          <h3>Policy Coverages</h3>
+          <table class="coverage-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of coverageData">
+                <td>{{ item.type }}</td>
+                <td>{{ item.details }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== LIABILITY TAB ===== -->
+      <div *ngIf="activeTab() === 'liability'" class="tab-content animate-fade-in">
+        <div class="content-card">
+          <h3 class="sparkle-title"><mat-icon class="sparkle-icon">auto_awesome</mat-icon> Claim Info</h3>
+
+          <div class="info-section">
+            <h4>Claimant</h4>
+            <p>Spencer Lewis</p>
+          </div>
+
+          <div class="info-section">
+            <h4>Contact</h4>
+            <p>Email: spencerlewis183&#64;gmail.com</p>
+            <p>Phone: +16467715728</p>
+          </div>
+
+          <div class="info-section">
+            <h4>Vehicle</h4>
+            <p>Model: 2023 BMW 2 Series</p>
+            <p>VIN: 11111CKC8HR123456</p>
+            <p>Plate: GHKJL3</p>
+          </div>
+
+          <div class="info-section">
+            <h4>Date of Loss</h4>
+            <p>March 31, 2025</p>
+          </div>
+
+          <div class="info-section">
+            <h4>Location</h4>
+            <p>Intersection of Grove Street and Scott Street near Alamo Square Park, San Francisco, CA</p>
+          </div>
+
+          <div class="info-section">
+            <h4>Type of Loss</h4>
+            <p>collision</p>
+          </div>
+
+          <div class="info-section">
+            <h4>Facts of Loss</h4>
+            <p>Rear-ended by another vehicle. The other party forgot to hit the brakes and caused the collision.</p>
+          </div>
+
+          <div class="info-section">
+            <h4>3rd Party</h4>
+            <p>John Doe</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== DAMAGE ASSESSMENT TAB ===== -->
+      <div *ngIf="activeTab() === 'damage'" class="tab-content animate-fade-in">
+        <!-- Repair Transcript Card -->
+        <div class="content-card">
+          <h3>Repair Transcript</h3>
+          <p class="muted-text">No repair_coordination transcript available.</p>
+          <button class="show-more-btn">Show more</button>
+        </div>
+
+        <!-- Repair Resolution Card -->
+        <div class="content-card">
+          <h3 class="sparkle-title"><mat-icon class="sparkle-icon">auto_awesome</mat-icon> Repair Resolution</h3>
+
+          <div class="info-section">
+            <h4>Actual Cash Value (ACV)</h4>
+            <p class="big-value">$39,430</p>
+          </div>
+
+          <div class="info-section">
+            <h4>Detailed Breakdown</h4>
+            <div class="breakdown-row">
+              <span>Initial Estimate</span>
+              <span>${{ repairCost() | number }}</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Supplement</span>
+              <span>$0</span>
+            </div>
+            <div class="breakdown-row total">
+              <span>Total</span>
+              <span>${{ repairCost() | number }}</span>
+            </div>
+          </div>
+
+          <div class="info-section">
+            <h4>Repair Status</h4>
+            <div class="breakdown-row">
+              <span>Estimated Days</span>
+              <span>0 days</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Status</span>
+              <span>{{ claimService.autoshopCalled()[claimId] ? 'Estimate received' : 'Not started' }}</span>
+            </div>
+          </div>
+
+          <div class="download-row">
+            <button class="text-btn">
+              <mat-icon>description</mat-icon> Download Receipt
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SUBROGATION TAB ===== -->
+      <div *ngIf="activeTab() === 'subrogation'" class="tab-content animate-fade-in">
+        <!-- Demand Packet Inputs Card -->
+        <div class="content-card">
+          <h3>Demand Packet Inputs</h3>
+          <table class="coverage-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of demandPacketData">
+                <td>{{ item.type }}</td>
+                <td>{{ item.details }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Demand Packet Status Card -->
+        <div class="content-card">
+          <h3>Demand Packet Status</h3>
+          <div class="status-checklist">
+            <div class="checklist-item completed">
+              <mat-icon class="check-green">check_circle</mat-icon>
+              <span>Create demand packet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Column: AI Co-Pilot Panel -->
+    <div class="right-panel">
+      <div class="copilot-card">
+        <h3 class="copilot-title">
+          <mat-icon class="sparkle-icon">auto_awesome</mat-icon>
+          <span *ngIf="activeTab() !== 'subrogation'">AI Analysis &amp; Next Steps</span>
+          <span *ngIf="activeTab() === 'subrogation'">Subrogation Analysis</span>
+        </h3>
+
+        <!-- Thinking State -->
+        <div *ngIf="isThinking()" class="thinking-state animate-fade-in">
+          <div class="thinking-content">
+            <span>Thinking</span>
+            <div class="thinking-spinner"></div>
+          </div>
+        </div>
+
+        <!-- Calling Autoshop State -->
+        <div *ngIf="isCallingAutoshop()" class="thinking-state animate-fade-in">
+          <div class="thinking-content">
+            <mat-icon class="phone-ring">phone_in_talk</mat-icon>
+            <span>Calling autoshop...</span>
+            <div class="thinking-spinner"></div>
+          </div>
+        </div>
+
+        <!-- Normal Co-Pilot Content -->
+        <div *ngIf="!isThinking() && !isCallingAutoshop()" class="copilot-content animate-fade-in">
+          <div class="copilot-summary">
+            {{ copilotData.summary }}
+          </div>
+
+          <div class="copilot-reasoning">
+            <h4>Reasoning</h4>
+            <p>{{ copilotData.reasoning }}</p>
+          </div>
+
+          <!-- Fault Distribution (Liability tab only) -->
+          <div *ngIf="activeTab() === 'liability' && copilotData.faultDistribution" class="fault-distribution">
+            <h4>Fault Distribution</h4>
+            <div class="fault-bar-group">
+              <div class="fault-row">
+                <span class="fault-label">Policy Holder</span>
+                <span class="fault-pct">{{ copilotData.faultDistribution.policyHolder }}%</span>
+              </div>
+              <div class="fault-bar">
+                <div class="fault-fill policy" [style.width.%]="copilotData.faultDistribution.policyHolder || 1"></div>
+              </div>
+            </div>
+            <div class="fault-bar-group">
+              <div class="fault-row">
+                <span class="fault-label">Third Party</span>
+                <span class="fault-pct">{{ copilotData.faultDistribution.thirdParty }}%</span>
+              </div>
+              <div class="fault-bar">
+                <div class="fault-fill third-party" [style.width.%]="copilotData.faultDistribution.thirdParty"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Follow-up Response -->
+          <div *ngIf="showFollowUpResponse()" class="followup-response animate-fade-in">
+            <p>{{ followUpResponse() }}</p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="copilot-actions">
+            <button class="primary-action-btn"
+              (click)="copilotData.primaryAction === 'Call Autoshop' ? onCallAutoshop() : onAccept()">
+              {{ copilotData.primaryAction }}
+            </button>
+            <button class="secondary-action-btn" (click)="onDecline()">
+              {{ copilotData.secondaryAction }}
+            </button>
+          </div>
+
+          <!-- Follow-up Input -->
+          <div class="followup-input">
+            <input type="text" placeholder="Ask follow-up..." [(ngModel)]="followUpText"
+              (keyup.enter)="onAskFollowUp()" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration Overlay -->
+  <div *ngIf="showCelebration()" class="celebration-overlay animate-fade-in" (click)="closeCelebration()">
+    <div class="celebration-modal" (click)="$event.stopPropagation()">
+      <div class="celebration-icon">
+        <mat-icon>verified</mat-icon>
+      </div>
+      <h2>Claim Successfully Settled!</h2>
+      <p>Claim <strong>{{ claimId }}</strong> for <strong>{{ claimService.activeClaim()?.policyholder }}</strong> has
+        been fully processed and closed.</p>
+      <div class="celebration-stats">
+        <div class="cele-stat">
+          <span class="cele-label">Total Steps</span>
+          <span class="cele-value">5 / 5</span>
+        </div>
+        <div class="cele-stat">
+          <span class="cele-label">Settlement Value</span>
+          <span class="cele-value">$39,430</span>
+        </div>
+      </div>
+      <button class="primary-action-btn cele-btn" (click)="closeCelebration()">
+        Return to Claims Workspace
+      </button>
+    </div>
+  </div>
+</div>

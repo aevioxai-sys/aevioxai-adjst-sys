@@ -1,0 +1,18 @@
+<mat-sidenav-container class="app-container" [class.collapsed-nav]="isNavbarCollapsed">
+  <!-- Left Sidebar (Narrow Brand/App Nav) -->
+  <mat-sidenav mode="side" opened class="app-navbar">
+    <app-nav-bar (collapsedChange)="isNavbarCollapsed = $event"></app-nav-bar>
+  </mat-sidenav>
+
+  <!-- Main Content Area -->
+  <mat-sidenav-content class="app-content-wrapper">
+    <div class="main-layout">
+      <div class="center-content">
+        <router-outlet></router-outlet>
+      </div>
+
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<app-ai-assistant></app-ai-assistant>

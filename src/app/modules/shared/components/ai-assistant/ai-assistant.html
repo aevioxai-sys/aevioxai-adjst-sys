@@ -1,0 +1,42 @@
+<!-- Floating Button (only visible when chat is closed) -->
+<button *ngIf="!isOpen()" class="ai-floating-btn grad-primary hover-lift btn-hover" (click)="openChat()"
+  aria-label="Open AI Assistant" id="ai-assistant-toggle-btn">
+  <mat-icon>smart_toy</mat-icon>
+  <span class="btn-tooltip">Aeviox Assistant</span>
+</button>
+
+<!-- Floating Chat-box (visible when chat is open) -->
+<div *ngIf="isOpen()" class="ai-chat-box grad-surface shadow-avallon" id="ai-chat-box-container">
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="header-info">
+      <h3>Aeviox Assistant</h3>
+      <span class="status-online">Online</span>
+    </div>
+    <button class="close-btn btn-hover" (click)="closeChat()" aria-label="Close Chat">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Body -->
+  <div class="chat-body">
+    <div class="welcome-msg glass">
+      Hello Ravi! I'm your AI claim analyst. How can I assist you today?
+    </div>
+
+    <div class="suggestions">
+      <button *ngFor="let suggestion of suggestions" class="chip" (click)="selectSuggestion(suggestion)">
+        {{ suggestion }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="chat-footer">
+    <div class="input-container glass">
+      <input #msgInput type="text" placeholder="Ask Aeviox Assistant..."
+        (keyup.enter)="onSendMessage(msgInput.value); msgInput.value=''">
+      <span class="lnr lnr-paper-plane" (click)="onSendMessage(msgInput.value); msgInput.value=''">➤</span>
+    </div>
+  </div>
+</div>

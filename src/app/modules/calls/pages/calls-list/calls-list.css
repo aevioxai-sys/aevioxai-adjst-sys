@@ -1,0 +1,144 @@
+.calls-page {
+  padding: 40px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.header-main h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.03em;
+}
+
+.header-main p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+}
+
+.pill-button {
+  border-radius: var(--radius-pill) !important;
+  padding: 0 24px !important;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  border-radius: var(--radius-lg) !important;
+  border: none !important;
+  box-shadow: var(--shadow-avallon) !important;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.stat-header .label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.icon-blue { color: #3b82f6; }
+.icon-purple { color: #7c3aed; }
+.icon-green { color: #10b981; }
+
+.table-card {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-avallon) !important;
+  overflow: hidden;
+}
+
+mat-card-header {
+  padding: 24px 24px 0 !important;
+  margin-bottom: 16px;
+}
+
+mat-card-title {
+  font-size: 1.125rem !important;
+  font-weight: 700 !important;
+}
+
+.full-width-table {
+  width: 100%;
+}
+
+th.mat-mdc-header-cell {
+  background: var(--bg-app);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 16px !important;
+}
+
+td.mat-mdc-cell {
+  padding: 16px !important;
+  font-size: 0.9375rem;
+}
+
+.id-cell {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.progress-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 140px;
+}
+
+.progress-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-app);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+.score-text {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 32px;
+}
+
+.sentiment-badge {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.sentiment-badge.positive { background: #f0fdf4; color: #15803d; }
+.sentiment-badge.neutral { background: #f8fafc; color: #64748b; }
+.sentiment-badge.frustrated { background: #fef2f2; color: #b91c1c; }

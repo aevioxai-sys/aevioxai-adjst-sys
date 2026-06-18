@@ -1,0 +1,230 @@
+:host {
+  height: 100%;
+  display: block;
+}
+
+.sidebar-container {
+  height: 100%;
+  width: 260px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-header {
+  padding: 12px 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 8px;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.sidebar-menu {
+  flex: 1;
+}
+
+mat-nav-list {
+  padding-top: 0 !important;
+}
+
+mat-nav-list a {
+  border-radius: var(--radius-md) !important;
+  margin-bottom: 4px !important;
+  color: var(--text-secondary) !important;
+  height: 48px !important;
+  transition: background 0.2s, color 0.2s !important;
+}
+
+mat-nav-list a:hover {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+.active-link {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+}
+
+.active-link mat-icon {
+  color: var(--primary) !important;
+}
+
+mat-icon {
+  color: var(--text-muted);
+  margin-right: 12px !important;
+}
+
+.sidebar-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.user-info {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  background: var(--bg-app);
+  border-radius: var(--radius-md);
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.user-role {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Collapse toggle button */
+.collapse-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border-color);
+}
+
+.collapse-toggle-btn:hover {
+  background: var(--bg-app);
+  color: var(--text-primary);
+}
+
+.collapse-toggle-btn mat-icon {
+  margin-right: 0 !important;
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Collapsed state overrides */
+.sidebar-container.collapsed {
+  width: 78px;
+  padding: 16px 8px;
+}
+
+.sidebar-container.collapsed .sidebar-header {
+  flex-direction: column-reverse;
+  gap: 16px;
+  padding: 12px 0 24px;
+}
+
+.sidebar-container.collapsed .logo {
+  font-size: 20px;
+  padding-left: 0;
+  justify-content: center;
+}
+
+.sidebar-container.collapsed mat-nav-list a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+.sidebar-container.collapsed mat-icon {
+  margin-right: 0 !important;
+}
+
+.sidebar-container.collapsed .user-info {
+  padding: 8px 0;
+  justify-content: center;
+  background: transparent;
+}
+
+/* Active Claim Subcard */
+.active-claim-subcard {
+  margin: 4px 8px 12px 42px;
+  padding: 8px 12px;
+  background-color: var(--primary-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  border-left: 3px solid var(--primary);
+}
+
+.active-claim-subcard:hover {
+  background-color: rgba(37, 99, 235, 0.1);
+  transform: translateX(2px);
+}
+
+.claimcard-name {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.claimcard-id {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.active-subcard {
+  background-color: rgba(37, 99, 235, 0.15) !important;
+}

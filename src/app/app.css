@@ -1,0 +1,31 @@
+.app-container {
+  height: 100vh;
+  width: 100vw;
+}
+
+.app-navbar {
+  width: auto;
+  border-right: none !important;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-content-wrapper {
+  background-color: var(--bg-app);
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-container.collapsed-nav .app-content-wrapper {
+  margin-left: 78px !important;
+}
+
+.main-layout {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.center-content {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
